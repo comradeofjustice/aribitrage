@@ -1,0 +1,20 @@
+# 录制的行情和下载的历史数据（体积大，可重新生成）
+*.jsonl
+*.npz
+
+# 机器人运行产物
+*.log
+trades.csv
+
+# Python
+.venv/
+__pycache__/
+*.pyc
+
+# 密钥和本地配置，永远不要提交
+.env
+*.key
+*token*
+gh_ac.txt
+
+.DS_Store
