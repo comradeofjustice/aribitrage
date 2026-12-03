@@ -12,16 +12,18 @@
 │ 写 prices 表（历史/回测）│     │ CDP :9222        │     │ 写 signals/订单      │
 └───────────┬─────────────┘     └──────────────────┘     └──────────┬───────────┘
             │                              币安+HiBT 直连 ──────────► │（低延迟出信号）
-            └──────────────►  data/hibt.db（持久化 SQLite，核心）◄───┘
+            └──────────────►  MySQL 服务 localhost:3306/hibt（核心）◄─┘
 ```
 
-- **容器1 采集器 `collector.py`**：监控层，7×24 常驻，一直把币安价+HiBT 指数写进 `prices` 表。**bot 开不开都在收**，用于历史积累与回测，也供 bot 启动预热。
+- **容器1 采集器 `collector.py`**：监控层，7×24 常驻，一直把币安价+HiBT 指数写进 MySQL 的 `prices` 表。**bot 开不开都在收**，用于历史积累与回测，也供 bot 启动预热。
 - **容器2 浏览器 `keepbrowser.py`**：常开已登录浏览器（CDP 端口 9222）。登录一次长期保留，bot 连它点单，重启 bot 不用重登。
 - **bot `bot.py`**：只有它由你在终端启停，方便调试。为求**低延迟**，bot **自己直连**币安+HiBT 行情出信号（与采集器各连各的公开行情，互不影响），启动时从库预载最近几分钟做滚动σ预热、不用干等 300 秒；过阈值+风控就连浏览器下单，把信号/纸面单/真实单写回数据库。
 
-两个容器用 `./ctl.sh` 管（不是 Docker，就是 nohup 后台常驻进程）。
+采集器和浏览器两个容器用 `./ctl.sh` 管（不是 Docker，就是 nohup 后台常驻进程）；数据库是独立的 **MySQL 服务**，由 `brew services` 管、开机自启。
 
-## 数据库 `data/hibt.db`（系统核心，永不自动删除）
+## 数据库：MySQL 服务 `localhost:3306/hibt`（系统核心）
+
+用 **Navicat / DBeaver** 等工具连 `localhost:3306`，账号见下方「Navicat 连接」。四张表：
 
 | 表 | 谁写 | 内容 |
 |---|---|---|
@@ -30,7 +32,13 @@
 | `paper_orders` | bot | bot 自以为下的单 + 模拟结算（开仓/结算价/胜负/盈亏） |
 | `real_orders` | bot | 真正提交交易所的单 + 平台返回；`paper_id` 关联到纸面单 |
 
-**以后所有回测都读这个库**（`backtest.py`）。
+**以后所有回测都读这个库**（`backtest.py`）。连接参数在 `config.py`（`DB_HOST/PORT/USER/PASSWORD/NAME`），可用 `HIBT_DB_*` 环境变量覆盖。
+
+### Navicat 连接
+- 连接类型：**MySQL**
+- 主机 `127.0.0.1`　端口 `3306`
+- 用户 `hibt`　密码 `hibt_local`　数据库 `hibt`
+- 服务由 `brew services start mysql` 启动、开机自启；`brew services stop mysql` 可停。
 
 ## 策略 4 旋钮（都在 `config.py`）
 

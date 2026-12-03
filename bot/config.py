@@ -29,7 +29,12 @@ WEB_HEADLESS = False           # 必须 False：HiBT 反爬会挡无头浏览器
 WEB_CONNECT_CDP = "http://localhost:9222"  # bot 连接 keepbrowser.py 起的常开浏览器，登录一次、重启 bot 不用重登；设 "" 则 bot 自开自关
 WEB_DRY_RUN = False            # False=真实点击下单！True=只定位+填金额、不真点按钮
 
-# ── 数据库 / 监控采集 ─────────────────────────────────
-DB_PATH = "data/hibt.db"       # 持久化数据库（系统核心，永不自动删除）：价格/信号/纸面单/真实单都写这里，回测也读这里
-COLLECTOR_FLUSH_S = 0.3        # 采集器多久把价格落盘一次（越小 bot 读到越新；0.3s 近实时又不费盘）
+# ── 数据库（MySQL 常驻服务，监听 3306；Navicat 直接连）──
+# 价格/信号/纸面单/真实单都写这里，回测也读这里。可用 HIBT_DB_* 环境变量覆盖。
+DB_HOST = "127.0.0.1"
+DB_PORT = 3306
+DB_USER = "hibt"
+DB_PASSWORD = "hibt_local"     # 本机 localhost 专用开发口令（服务只监听本地，不对外）
+DB_NAME = "hibt"
+COLLECTOR_FLUSH_S = 0.3        # 采集器多久把价格批量写库一次（越小 bot 读到越新；0.3s 近实时又不费库）
 MONITOR_EVERY_S = 1.0          # 实时监控每隔多久打一行决策依据+写一条 signals（秒）；想每个采样点都记就设 0.1

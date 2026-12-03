@@ -64,7 +64,7 @@ async def main(args):
     sig_txt = f"固定σ {C.FIXED_SIGMA_BP}bp" if getattr(C, "FIXED_SIGMA_BP", 0) else "滚动σ(自适应)"
     warm_txt = f"{market.warmup_left():.0f}s"
     print(f"启动：模式 {C.MODE}({dry_txt})｜阈值 {C.THRESHOLD}｜{sig_txt}｜每注 {C.STAKE}U｜冷却 {C.COOLDOWN_S}s｜同时持仓上限 {C.MAX_OPEN}")
-    print(f"      本次最多执行订单数：{cap_txt}｜预热约 {warm_txt}｜数据库 {C.DB_PATH}")
+    print(f"      本次最多执行订单数：{cap_txt}｜预热约 {warm_txt}｜MySQL {C.DB_HOST}:{C.DB_PORT}/{C.DB_NAME}")
 
     try:
       # ── 调试执行层：忽略分数/垫子/预热，立即下一笔 ──

@@ -75,13 +75,11 @@ case "$cmd" in
   stop)    for s in $(targets "${1:-all}"); do stop_one "$s"; done;;
   restart) for s in $(targets "${1:-all}"); do stop_one "$s"; start_one "$s"; done;;
   status)
-    echo "容器状态（数据库 data/hibt.db，bot 请自行在终端启动）："
+    echo "容器状态（数据库是 MySQL 服务，由 brew services 管；bot 请自行在终端启动）："
     for s in $(targets "${1:-all}"); do status_one "$s"; done
-    db="$DIR/data/hibt.db"
-    if [ -f "$db" ]; then
-      n="$("$PY" -c "import sqlite3;print(sqlite3.connect('$db').execute('SELECT COUNT(*) FROM prices').fetchone()[0])" 2>/dev/null || echo '?')"
-      echo "  数据库 prices 行数：$n"
-    fi;;
+    # MySQL 服务 + prices 行数
+    info="$("$PY" -c "import db; d=db.get(); c=d._cursor(); c.execute('SELECT COUNT(*) FROM prices'); print('✓ MySQL 可连，prices', c.fetchone()[0], '行')" 2>/dev/null || echo '✗ MySQL 连不上（brew services start mysql 起服务？）')"
+    echo "  $info";;
   logs)    name="${1:-collector}"; echo "跟踪 logs/$name.log（Ctrl+C 退出）"; tail -n 30 -f "$LOGS/$name.log";;
   *) echo "用法: ./ctl.sh {start|stop|restart|status|logs} [collector|browser|all]"; exit 1;;
 esac

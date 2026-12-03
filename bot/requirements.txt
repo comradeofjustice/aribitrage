@@ -1,3 +1,5 @@
 websockets
 numpy
+pymysql             # 连 MySQL 数据库
+cryptography        # MySQL 8/9 的 caching_sha2_password 认证需要
 playwright          # 仅 MODE="web" 需要；装后执行一次：playwright install chromium

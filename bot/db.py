@@ -1,75 +1,72 @@
-"""持久化数据库（系统核心）。一个永不自动删除的 SQLite 文件，监控层写价格/信号，
-执行层写纸面单和真实单。以后所有回测都读这里。
+"""持久化数据库（系统核心）——MySQL 版。
+
+数据库是一个常驻的 MySQL 服务（监听 3306），采集器往里写价格，bot 往里写信号和两种订单，
+回测从里读。可以用 Navicat 等工具连 localhost:3306 直接看。
 
 四张表
 ------
 prices       每 0.1 秒一行：币安中间价 + HiBT 指数（都带毫秒时间戳）
-signals      每个监控时刻的信号内容：垫子、σ、分数、方向、是否过阈值、被哪条风控挡下
-paper_orders bot“以为自己下的单” + 模拟结算（开仓价/结算价/胜负/盈亏）
-real_orders  真正提交到交易所的单 + 平台返回/结算结果；paper_id 关联到对应的 paper_orders
+signals      每个监控时刻的信号内容：垫子、σ、分数、方向、是否过阈值、被哪条风控挡
+paper_orders bot“以为自己下的单” + 模拟结算
+real_orders  真正提交到交易所的单 + 平台结果；paper_id 关联 paper_orders
 
-设计
-----
-- 只增不删：没有任何 DELETE/DROP。换策略、重启 bot 都往同一个库里追加。
-- prices 10Hz 写入会很频繁，用后台批量提交（默认攒够或每 2 秒 flush 一次），开 WAL。
-- 单进程单连接（asyncio 单线程），sqlite3 同步写几行是亚毫秒级，不阻塞事件循环。
+连接参数见 config.py（DB_HOST/PORT/USER/PASSWORD/NAME），可用 HIBT_DB_* 环境变量覆盖。
 """
-import os
-import sqlite3
 import time
 
-SCHEMA = """
-CREATE TABLE IF NOT EXISTS prices (
-    ts_ms   INTEGER PRIMARY KEY,   -- 采样时刻（毫秒）
-    binance REAL,                  -- 币安 CL 中间价
-    hibt    REAL                   -- HiBT CL 指数（事件合约开仓/结算用它）
-);
-CREATE TABLE IF NOT EXISTS signals (
-    id        INTEGER PRIMARY KEY AUTOINCREMENT,
-    ts_ms     INTEGER,
-    binance   REAL,
-    hibt      REAL,
-    cushion_bp REAL,               -- 垫子：币安走幅 − HiBT 走幅（bp）
-    sigma_bp  REAL,                -- 当时用的 3 分钟波动（bp，滚动或固定）
-    score     REAL,                -- 分数 = 垫子 ÷ σ
-    direction INTEGER,             -- 分数符号：+1 看涨 / -1 看跌
-    passed    INTEGER,             -- 1=过阈值，0=没过
-    filtered  TEXT                 -- 风控结论：NULL/'放行' 或被挡原因
-);
-CREATE TABLE IF NOT EXISTS paper_orders (
-    id        INTEGER PRIMARY KEY AUTOINCREMENT,
-    ts_signal_ms INTEGER,          -- 信号出现时刻
-    ts_open_ms   INTEGER,          -- 模拟成交时刻
-    direction INTEGER,
-    score     REAL,
-    cushion_bp REAL,
-    sigma_bp  REAL,
-    stake     REAL,
-    strike    REAL,                -- 开仓价（HiBT 指数）
-    settle    REAL,                -- 结算价（180s 后 HiBT 指数）
-    result    TEXT,                -- '赢'/'输'/'平'/NULL(未结算)
-    pnl       REAL
-);
-CREATE TABLE IF NOT EXISTS real_orders (
-    id        INTEGER PRIMARY KEY AUTOINCREMENT,
-    ts_ms     INTEGER,             -- 提交时刻
-    paper_id  INTEGER,             -- 关联 paper_orders.id
-    direction INTEGER,
-    stake     REAL,
-    submitted INTEGER,             -- 1=确认已提交 / 0=未确认 / -1=失败
-    platform_msg TEXT,             -- 平台弹窗/结果文案
-    avail_before REAL,
-    avail_after  REAL,
-    strike    REAL,                -- 对账回填：真实开仓价
-    settle    REAL,                -- 对账回填：真实结算价
-    result    TEXT,                -- 对账回填：平台真实胜负
-    pnl       REAL
-);
-CREATE INDEX IF NOT EXISTS ix_prices_ts  ON prices(ts_ms);
-CREATE INDEX IF NOT EXISTS ix_signals_ts ON signals(ts_ms);
-CREATE INDEX IF NOT EXISTS ix_paper_ts   ON paper_orders(ts_signal_ms);
-CREATE INDEX IF NOT EXISTS ix_real_ts    ON real_orders(ts_ms);
-"""
+import pymysql
+
+SCHEMA = [
+    """CREATE TABLE IF NOT EXISTS prices (
+        ts_ms   BIGINT PRIMARY KEY,
+        binance DOUBLE,
+        hibt    DOUBLE
+    ) ENGINE=InnoDB""",
+    """CREATE TABLE IF NOT EXISTS signals (
+        id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+        ts_ms     BIGINT,
+        binance   DOUBLE,
+        hibt      DOUBLE,
+        cushion_bp DOUBLE,
+        sigma_bp  DOUBLE,
+        score     DOUBLE,
+        direction INT,
+        passed    TINYINT,
+        filtered  VARCHAR(64),
+        INDEX ix_signals_ts (ts_ms)
+    ) ENGINE=InnoDB""",
+    """CREATE TABLE IF NOT EXISTS paper_orders (
+        id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+        ts_signal_ms BIGINT,
+        ts_open_ms   BIGINT,
+        direction INT,
+        score     DOUBLE,
+        cushion_bp DOUBLE,
+        sigma_bp  DOUBLE,
+        stake     DOUBLE,
+        strike    DOUBLE,
+        settle    DOUBLE,
+        result    VARCHAR(8),
+        pnl       DOUBLE,
+        INDEX ix_paper_ts (ts_signal_ms)
+    ) ENGINE=InnoDB""",
+    """CREATE TABLE IF NOT EXISTS real_orders (
+        id        BIGINT AUTO_INCREMENT PRIMARY KEY,
+        ts_ms     BIGINT,
+        paper_id  BIGINT,
+        direction INT,
+        stake     DOUBLE,
+        submitted INT,
+        platform_msg TEXT,
+        avail_before DOUBLE,
+        avail_after  DOUBLE,
+        strike    DOUBLE,
+        settle    DOUBLE,
+        result    VARCHAR(8),
+        pnl       DOUBLE,
+        INDEX ix_real_ts (ts_ms)
+    ) ENGINE=InnoDB""",
+]
 
 
 def now_ms():
@@ -77,18 +74,35 @@ def now_ms():
 
 
 class DB:
-    def __init__(self, path, flush_every_s=2.0):
-        os.makedirs(os.path.dirname(os.path.abspath(path)), exist_ok=True)
-        self.path = path
-        self.conn = sqlite3.connect(path, timeout=5.0)
-        self.conn.execute("PRAGMA journal_mode=WAL")       # 允许采集器写、bot 同时读
-        self.conn.execute("PRAGMA synchronous=NORMAL")
-        self.conn.execute("PRAGMA busy_timeout=5000")      # 两进程同时写时排队等待，不直接报错
-        self.conn.executescript(SCHEMA)
-        self.conn.commit()
+    def __init__(self, cfg, flush_every_s=2.0):
+        self.cfg = cfg
+        self.conn = None
+        self._connect()
+        self._init_schema()
         self._price_buf = []
         self._flush_every = flush_every_s
         self._last_flush = time.time()
+
+    # ── 连接（带断线重连，供 7×24 采集器用） ───────────────
+    def _connect(self):
+        self.conn = pymysql.connect(
+            host=self.cfg["host"], port=self.cfg["port"],
+            user=self.cfg["user"], password=self.cfg["password"],
+            database=self.cfg["name"], autocommit=True,
+            charset="utf8mb4", connect_timeout=10)
+
+    def _cursor(self):
+        try:
+            self.conn.ping(reconnect=True)
+        except Exception:
+            self._connect()
+        return self.conn.cursor()
+
+    def _init_schema(self):
+        cur = self._cursor()
+        for stmt in SCHEMA:
+            cur.execute(stmt)
+        cur.close()
 
     # ── 价格（高频，批量写） ──────────────────────────────
     def add_price(self, ts_ms, binance, hibt):
@@ -98,67 +112,75 @@ class DB:
 
     def flush_prices(self):
         if self._price_buf:
-            self.conn.executemany(
-                "INSERT OR REPLACE INTO prices(ts_ms,binance,hibt) VALUES(?,?,?)",
+            cur = self._cursor()
+            cur.executemany(
+                "REPLACE INTO prices(ts_ms,binance,hibt) VALUES(%s,%s,%s)",
                 self._price_buf)
-            self.conn.commit()
+            cur.close()
             self._price_buf.clear()
         self._last_flush = time.time()
 
-    # ── 信号（每个监控时刻一行） ──────────────────────────
+    # ── 信号 ─────────────────────────────────────────────
     def add_signal(self, ts_ms, binance, hibt, cushion_bp, sigma_bp, score,
                    direction, passed, filtered):
-        self.conn.execute(
+        cur = self._cursor()
+        cur.execute(
             "INSERT INTO signals(ts_ms,binance,hibt,cushion_bp,sigma_bp,score,"
-            "direction,passed,filtered) VALUES(?,?,?,?,?,?,?,?,?)",
+            "direction,passed,filtered) VALUES(%s,%s,%s,%s,%s,%s,%s,%s,%s)",
             (ts_ms, binance, hibt, cushion_bp, sigma_bp, score,
              direction, int(passed), filtered))
-        self.conn.commit()
+        cur.close()
 
     # ── 纸面单：下单时插桩，结算时回填 ───────────────────
     def open_paper(self, ts_signal_ms, direction, score, cushion_bp, sigma_bp, stake):
-        cur = self.conn.execute(
+        cur = self._cursor()
+        cur.execute(
             "INSERT INTO paper_orders(ts_signal_ms,direction,score,cushion_bp,"
-            "sigma_bp,stake) VALUES(?,?,?,?,?,?)",
+            "sigma_bp,stake) VALUES(%s,%s,%s,%s,%s,%s)",
             (ts_signal_ms, direction, score, cushion_bp, sigma_bp, stake))
-        self.conn.commit()
-        return cur.lastrowid
+        rid = cur.lastrowid
+        cur.close()
+        return rid
 
     def settle_paper(self, paper_id, ts_open_ms, strike, settle, result, pnl):
-        self.conn.execute(
-            "UPDATE paper_orders SET ts_open_ms=?,strike=?,settle=?,result=?,pnl=? "
-            "WHERE id=?", (ts_open_ms, strike, settle, result, pnl, paper_id))
-        self.conn.commit()
+        cur = self._cursor()
+        cur.execute(
+            "UPDATE paper_orders SET ts_open_ms=%s,strike=%s,settle=%s,result=%s,pnl=%s "
+            "WHERE id=%s", (ts_open_ms, strike, settle, result, pnl, paper_id))
+        cur.close()
 
-    # ── 真实单：提交后写入 ───────────────────────────────
+    # ── 真实单 ───────────────────────────────────────────
     def add_real(self, ts_ms, paper_id, direction, stake, submitted,
                  platform_msg, avail_before, avail_after):
-        cur = self.conn.execute(
+        cur = self._cursor()
+        cur.execute(
             "INSERT INTO real_orders(ts_ms,paper_id,direction,stake,submitted,"
-            "platform_msg,avail_before,avail_after) VALUES(?,?,?,?,?,?,?,?)",
+            "platform_msg,avail_before,avail_after) VALUES(%s,%s,%s,%s,%s,%s,%s,%s)",
             (ts_ms, paper_id, direction, stake, submitted, platform_msg,
              avail_before, avail_after))
-        self.conn.commit()
-        return cur.lastrowid
+        rid = cur.lastrowid
+        cur.close()
+        return rid
 
-    # ── 读取（bot 从采集器写的库里取行情） ────────────────
+    # ── 读取（bot 预热、回测用） ──────────────────────────
     def latest_ts(self):
-        """最新一条价格的时间戳（毫秒）；空库返回 None。"""
-        row = self.conn.execute("SELECT MAX(ts_ms) FROM prices").fetchone()
+        cur = self._cursor()
+        cur.execute("SELECT MAX(ts_ms) FROM prices")
+        row = cur.fetchone(); cur.close()
         return row[0] if row else None
 
     def prices_since(self, ts_ms):
-        """取 ts_ms 之后的所有价格行 [(ts,binance,hibt), ...]，按时间升序。"""
-        return self.conn.execute(
-            "SELECT ts_ms,binance,hibt FROM prices WHERE ts_ms>? "
-            "ORDER BY ts_ms", (ts_ms,)).fetchall()
+        cur = self._cursor()
+        cur.execute("SELECT ts_ms,binance,hibt FROM prices WHERE ts_ms>%s ORDER BY ts_ms", (ts_ms,))
+        rows = cur.fetchall(); cur.close()
+        return rows
 
     def prices_tail(self, seconds):
-        """取最近 seconds 秒的价格行（供 bot 启动预热）。"""
         cut = now_ms() - int(seconds * 1000)
-        return self.conn.execute(
-            "SELECT ts_ms,binance,hibt FROM prices WHERE ts_ms>=? "
-            "ORDER BY ts_ms", (cut,)).fetchall()
+        cur = self._cursor()
+        cur.execute("SELECT ts_ms,binance,hibt FROM prices WHERE ts_ms>=%s ORDER BY ts_ms", (cut,))
+        rows = cur.fetchall(); cur.close()
+        return rows
 
     def close(self):
         try:
@@ -171,12 +193,22 @@ class DB:
 _DB = None
 
 
-def get(path=None):
-    """进程内单例。首次调用时用 config.DB_PATH（或传入 path）创建。"""
+def db_config():
+    """从 config.py 读连接参数，HIBT_DB_* 环境变量可覆盖。"""
+    import os
+    import config as C
+    return {
+        "host": os.environ.get("HIBT_DB_HOST", getattr(C, "DB_HOST", "127.0.0.1")),
+        "port": int(os.environ.get("HIBT_DB_PORT", getattr(C, "DB_PORT", 3306))),
+        "user": os.environ.get("HIBT_DB_USER", getattr(C, "DB_USER", "hibt")),
+        "password": os.environ.get("HIBT_DB_PASSWORD", getattr(C, "DB_PASSWORD", "hibt_local")),
+        "name": os.environ.get("HIBT_DB_NAME", getattr(C, "DB_NAME", "hibt")),
+    }
+
+
+def get(cfg=None):
+    """进程内单例。"""
     global _DB
     if _DB is None:
-        if path is None:
-            import config as C
-            path = getattr(C, "DB_PATH", "data/hibt.db")
-        _DB = DB(path)
+        _DB = DB(cfg or db_config())
     return _DB

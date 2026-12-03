@@ -12,12 +12,12 @@
   python backtest.py --delay 1.3  # 指定下单延迟秒数（默认用 config.ORDER_DELAY_S）
 """
 import argparse
-import sqlite3
 from math import sqrt
 
 import numpy as np
 
 import config as C
+import db
 
 STEP_MS = 100                     # 回测时间网格（毫秒）= 线上采样 TICK
 GAP_S = 3                          # 相邻样本超过这么久就算断档，切成两段分别回测（避免跨空档前向填充污染）
@@ -25,15 +25,15 @@ PAYOUT = C.PAYOUT
 BE = 1 / (1 + PAYOUT)             # 盈亏平衡胜率
 
 
-def load_segments(db_path):
-    """从 prices 表取行情，按断档切成多个连续段，各自重采样到均匀 100ms 网格。
+def load_segments():
+    """从 MySQL prices 表取行情，按断档切成多个连续段，各自重采样到均匀 100ms 网格。
     返回 [(grid, b_bp, idx_bp), ...] 和 总小时数。"""
-    conn = sqlite3.connect(db_path)
-    rows = conn.execute("SELECT ts_ms,binance,hibt FROM prices "
-                        "WHERE binance>0 AND hibt>0 ORDER BY ts_ms").fetchall()
-    conn.close()
+    d = db.get()
+    cur = d._cursor()
+    cur.execute("SELECT ts_ms,binance,hibt FROM prices WHERE binance>0 AND hibt>0 ORDER BY ts_ms")
+    rows = cur.fetchall(); cur.close()
     if len(rows) < 100:
-        raise SystemExit(f"数据库 {db_path} 里行情样本太少（{len(rows)} 行），先让采集器/bot 跑一会儿。")
+        raise SystemExit(f"数据库里行情样本太少（{len(rows)} 行），先让采集器/bot 跑一会儿采集。")
     t = np.array([r[0] for r in rows], float)
     bn = np.array([r[1] for r in rows], float)
     hb = np.array([r[2] for r in rows], float)
@@ -118,18 +118,18 @@ def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--scan", action="store_true", help="扫垫子门槛×冷却")
     ap.add_argument("--delay", type=float, default=C.ORDER_DELAY_S, help="下单延迟(秒)")
-    ap.add_argument("--db", default=C.DB_PATH)
     args = ap.parse_args()
 
-    segs, hours = load_segments(args.db)
+    segs, hours = load_segments()
     use_rolling = not getattr(C, "FIXED_SIGMA_BP", 0)
     # 全样本 3 分钟 σ（参考，按段算，不跨断档）
     kk = C.HOLD_S * 1000 // STEP_MS
     mvs = [np.abs(b[kk:] - b[:-kk])[::50] for _, b, _ in segs if len(b) > kk]
     mv = np.concatenate(mvs) if mvs else np.array([])
     sig3 = sqrt(np.mean(mv ** 2)) if len(mv) else float("nan")
-    print(f"数据库 {args.db}｜{len(segs)} 个连续段共 {hours:.1f} 小时｜全样本3分钟σ={sig3:.1f}bp｜"
-          f"盈亏平衡 {BE*100:.1f}%｜σ模式={'滚动' if use_rolling else f'固定{C.FIXED_SIGMA_BP}bp'}\n")
+    print(f"MySQL {C.DB_HOST}:{C.DB_PORT}/{C.DB_NAME}｜{len(segs)} 个连续段共 {hours:.1f} 小时｜"
+          f"全样本3分钟σ={sig3:.1f}bp｜盈亏平衡 {BE*100:.1f}%｜"
+          f"σ模式={'滚动' if use_rolling else f'固定{C.FIXED_SIGMA_BP}bp'}\n")
 
     if not args.scan:
         cutoff = C.THRESHOLD if use_rolling else C.THRESHOLD * C.FIXED_SIGMA_BP

@@ -101,7 +101,7 @@ class Collector:
                   f"｜本次已写 {self.written}，库内合计 {total} 行", flush=True)
 
     async def run(self):
-        print(f"[采集] 启动监控层（容器1，7×24）｜数据库 {C.DB_PATH}｜采样 {TICK}s 落盘 {FLUSH_S}s", flush=True)
+        print(f"[采集] 启动监控层（容器1，7×24）｜MySQL {C.DB_HOST}:{C.DB_PORT}/{C.DB_NAME}｜采样 {TICK}s 写库 {FLUSH_S}s", flush=True)
         tasks = [asyncio.create_task(t) for t in
                  (self._binance(), self._hibt(), self._sample(), self._heartbeat())]
         try:
