@@ -1,2 +1,3 @@
 websockets
 numpy
+playwright          # 仅 MODE="web" 需要；装后执行一次：playwright install chromium

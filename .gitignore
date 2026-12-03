@@ -5,6 +5,14 @@
 # 机器人运行产物
 *.log
 trades.csv
+bot/run/            # 容器 pidfile
+bot/logs/           # 容器日志
+
+# 持久化数据库（本地运行数据，体积大、不入库）
+bot/data/
+*.db
+*.db-wal
+*.db-shm
 
 # Python
 .venv/
@@ -16,5 +24,7 @@ __pycache__/
 *.key
 *token*
 gh_ac.txt
+.hibt_profile/          # 浏览器登录态（cookies/session），含敏感凭据
+bot/.hibt_profile/
 
 .DS_Store
