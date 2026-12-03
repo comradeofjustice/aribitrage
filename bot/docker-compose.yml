@@ -1,0 +1,50 @@
+# 两个“没有界面”的东西放 Docker：数据库 + 采集器。
+# 浏览器和 bot 留原生（登录/反爬/低延迟/调试）。
+#
+#   docker compose up -d        启动两个容器（mysql + data_collector_hibt）
+#   docker compose ps           看状态
+#   docker compose logs -f data_collector_hibt   跟采集器日志
+#   docker compose down         停并移除容器（数据在 volume 里，不丢）
+#
+# 原生的 bot/backtest/Navicat 连 127.0.0.1:3306（端口已映射到宿主）。
+
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: mysql                       # ← Docker Desktop 里显示的名字
+    command: --default-authentication-plugin=mysql_native_password
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: root_local
+      MYSQL_DATABASE: hibt
+      MYSQL_USER: hibt
+      MYSQL_PASSWORD: hibt_local
+    ports:
+      - "3306:3306"                             # 映射到宿主，Navicat/原生 bot 连 127.0.0.1:3306
+    volumes:
+      - hibt_mysql_data:/var/lib/mysql          # 数据持久化，容器删了也不丢
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+
+  data_collector_hibt:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: data_collector_hibt
+    container_name: data_collector_hibt         # ← Docker Desktop 里显示的名字
+    restart: unless-stopped
+    depends_on:
+      mysql:
+        condition: service_healthy              # 等 MySQL 就绪再启动采集器
+    environment:                                # 容器内通过服务名 mysql 连库（覆盖 config 的 127.0.0.1）
+      HIBT_DB_HOST: mysql
+      HIBT_DB_PORT: "3306"
+      HIBT_DB_USER: hibt
+      HIBT_DB_PASSWORD: hibt_local
+      HIBT_DB_NAME: hibt
+
+volumes:
+  hibt_mysql_data:

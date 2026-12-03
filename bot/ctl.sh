@@ -1,16 +1,15 @@
 #!/usr/bin/env bash
-# 两个常驻容器的启停脚本（不是 Docker，就是后台常驻进程）：
-#   collector  监控采集器（容器1，7×24 收行情写数据库）
-#   browser    常开浏览器（容器2，登录一次长期保持，bot 连它下单）
-# bot 本身不在这里管——你自己在终端 `python bot.py` 启停，方便调试。
+# 常开浏览器的启停脚本（原生后台常驻进程，非 Docker）。
+#   browser    常开浏览器（登录一次长期保持，bot 连它下单）
+# MySQL 和采集器已改到 Docker（docker compose up -d），不在这里管。
+# bot 也不在这里管——你自己在终端 `python bot.py` 启停，方便调试。
 #
 # 用法：
-#   ./ctl.sh start            # 两个容器都起来（已在跑的跳过）
-#   ./ctl.sh start collector  # 只起采集器
-#   ./ctl.sh stop             # 两个都停
-#   ./ctl.sh restart collector
-#   ./ctl.sh status           # 看谁在跑 + 最近心跳
-#   ./ctl.sh logs collector   # 跟踪日志（Ctrl+C 退出）
+#   ./ctl.sh start            # 起浏览器
+#   ./ctl.sh stop             # 停浏览器
+#   ./ctl.sh restart
+#   ./ctl.sh status           # 看浏览器 + Docker 的 mysql/采集器 + prices 行数
+#   ./ctl.sh logs browser     # 跟踪浏览器日志（Ctrl+C 退出）
 #
 # 换 Python 环境：  HIBT_PY=/path/to/python ./ctl.sh start
 
@@ -18,10 +17,11 @@ set -euo pipefail
 DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
 cd "$DIR"
 PY="${HIBT_PY:-/Users/drchensiyuan/miniconda3/envs/eventcontract/bin/python}"
+DOCKER="${HIBT_DOCKER:-$HOME/.docker/bin/docker}"; [ -x "$DOCKER" ] || DOCKER="docker"
 RUN="$DIR/run"; LOGS="$DIR/logs"
 mkdir -p "$RUN" "$LOGS"
 
-svc_script() { case "$1" in collector) echo "collector.py";; browser) echo "keepbrowser.py";; *) echo "";; esac; }
+svc_script() { case "$1" in browser) echo "keepbrowser.py";; *) echo "";; esac; }
 
 is_running() {  # $1=name -> 0 if running
   local pf="$RUN/$1.pid"
@@ -67,7 +67,7 @@ status_one() {
   fi
 }
 
-targets() { case "${1:-all}" in all|"") echo "collector browser";; *) echo "$1";; esac; }
+targets() { case "${1:-all}" in all|"") echo "browser";; *) echo "$1";; esac; }
 
 cmd="${1:-status}"; shift || true
 case "$cmd" in
@@ -75,11 +75,13 @@ case "$cmd" in
   stop)    for s in $(targets "${1:-all}"); do stop_one "$s"; done;;
   restart) for s in $(targets "${1:-all}"); do stop_one "$s"; start_one "$s"; done;;
   status)
-    echo "容器状态（数据库是 MySQL 服务，由 brew services 管；bot 请自行在终端启动）："
+    echo "浏览器（原生常驻）："
     for s in $(targets "${1:-all}"); do status_one "$s"; done
-    # MySQL 服务 + prices 行数
-    info="$("$PY" -c "import db; d=db.get(); c=d._cursor(); c.execute('SELECT COUNT(*) FROM prices'); print('✓ MySQL 可连，prices', c.fetchone()[0], '行')" 2>/dev/null || echo '✗ MySQL 连不上（brew services start mysql 起服务？）')"
+    echo "Docker（MySQL + 采集器）："
+    "$DOCKER" compose ps 2>/dev/null | sed 's/^/  /' || echo "  ✗ docker compose 读不到（Docker Desktop 没开？）"
+    # MySQL + prices 行数（连 127.0.0.1:3306 映射端口）
+    info="$("$PY" -c "import db; d=db.get(); c=d._cursor(); c.execute('SELECT COUNT(*) FROM prices'); print('✓ MySQL 可连，prices', c.fetchone()[0], '行')" 2>/dev/null || echo '✗ MySQL 连不上（docker compose up -d 起容器？）')"
     echo "  $info";;
-  logs)    name="${1:-collector}"; echo "跟踪 logs/$name.log（Ctrl+C 退出）"; tail -n 30 -f "$LOGS/$name.log";;
-  *) echo "用法: ./ctl.sh {start|stop|restart|status|logs} [collector|browser|all]"; exit 1;;
+  logs)    name="${1:-browser}"; echo "跟踪 logs/$name.log（Ctrl+C 退出）"; tail -n 30 -f "$LOGS/$name.log";;
+  *) echo "用法: ./ctl.sh {start|stop|restart|status|logs} [browser]（MySQL/采集器用 docker compose）"; exit 1;;
 esac

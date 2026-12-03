@@ -93,7 +93,9 @@ class Collector:
         while True:
             await asyncio.sleep(HEARTBEAT_S)
             self.db.flush_prices()
-            total = self.db.conn.execute("SELECT COUNT(*) FROM prices").fetchone()[0]
+            cur = self.db._cursor()
+            cur.execute("SELECT COUNT(*) FROM prices")
+            total = cur.fetchone()[0]
             state = "行情正常" if self.fresh() else "行情中断，等待恢复"
             bn = f"{self.binance:.3f}" if self.binance else "–"
             idx = f"{self.index:.3f}" if self.index else "–"
@@ -101,7 +103,8 @@ class Collector:
                   f"｜本次已写 {self.written}，库内合计 {total} 行", flush=True)
 
     async def run(self):
-        print(f"[采集] 启动监控层（容器1，7×24）｜MySQL {C.DB_HOST}:{C.DB_PORT}/{C.DB_NAME}｜采样 {TICK}s 写库 {FLUSH_S}s", flush=True)
+        cfg = self.db.cfg
+        print(f"[采集] 启动监控层（容器1，7×24）｜MySQL {cfg['host']}:{cfg['port']}/{cfg['name']}｜采样 {TICK}s 写库 {FLUSH_S}s", flush=True)
         tasks = [asyncio.create_task(t) for t in
                  (self._binance(), self._hibt(), self._sample(), self._heartbeat())]
         try:

@@ -1,0 +1,10 @@
+# 采集器镜像只需 config.py/db.py/collector.py（Dockerfile 里显式 COPY），其余都排除
+.venv/
+__pycache__/
+*.pyc
+.hibt_profile/
+logs/
+run/
+data/
+*.log
+trades.csv

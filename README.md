@@ -15,11 +15,11 @@
             └──────────────►  MySQL 服务 localhost:3306/hibt（核心）◄─┘
 ```
 
-- **容器1 采集器 `collector.py`**：监控层，7×24 常驻，一直把币安价+HiBT 指数写进 MySQL 的 `prices` 表。**bot 开不开都在收**，用于历史积累与回测，也供 bot 启动预热。
-- **容器2 浏览器 `keepbrowser.py`**：常开已登录浏览器（CDP 端口 9222）。登录一次长期保留，bot 连它点单，重启 bot 不用重登。
-- **bot `bot.py`**：只有它由你在终端启停，方便调试。为求**低延迟**，bot **自己直连**币安+HiBT 行情出信号（与采集器各连各的公开行情，互不影响），启动时从库预载最近几分钟做滚动σ预热、不用干等 300 秒；过阈值+风控就连浏览器下单，把信号/纸面单/真实单写回数据库。
+- **容器1 采集器 `data_collector_hibt`（`collector.py`）**：监控层，7×24 常驻，一直把币安价+HiBT 指数写进 MySQL 的 `prices` 表。**bot 开不开都在收**，用于历史积累与回测，也供 bot 启动预热。**跑在 Docker 里**（无界面，纯 Python 连公开行情写库）。
+- **容器2 浏览器 `keepbrowser.py`**：常开已登录浏览器（CDP 端口 9222）。登录一次长期保留，bot 连它点单，重启 bot 不用重登。**留原生**（要弹窗登录、反爬），用 `./ctl.sh` 管。
+- **bot `bot.py`**：只有它由你在终端启停，方便调试。为求**低延迟**，bot **自己直连**币安+HiBT 行情出信号（与采集器各连各的公开行情，互不影响），启动时从库预载最近几分钟做滚动σ预热、不用干等 300 秒；过阈值+风控就连浏览器下单，把信号/纸面单/真实单写回数据库。**留原生。**
 
-采集器和浏览器两个容器用 `./ctl.sh` 管（不是 Docker，就是 nohup 后台常驻进程）；数据库是独立的 **MySQL 服务**，由 `brew services` 管、开机自启。
+**哪些在 Docker：** 两个“没界面”的东西——**MySQL**（容器名 `mysql`）和**采集器**（容器名 `data_collector_hibt`）——放 Docker，用 `docker compose` 管、开机自启、断了自动重起。浏览器和 bot 留原生。容器内采集器通过服务名 `mysql` 连库；宿主上的 bot/回测/Navicat 连映射出来的 `127.0.0.1:3306`。
 
 ## 数据库：MySQL 服务 `localhost:3306/hibt`（系统核心）
 
@@ -36,9 +36,9 @@
 
 ### Navicat 连接
 - 连接类型：**MySQL**
-- 主机 `127.0.0.1`　端口 `3306`
+- 主机 `127.0.0.1`　端口 `3306`（Docker 映射出来的）
 - 用户 `hibt`　密码 `hibt_local`　数据库 `hibt`
-- 服务由 `brew services start mysql` 启动、开机自启；`brew services stop mysql` 可停。
+- 服务是 Docker 容器 `mysql`，`docker compose up -d` 启动、`unless-stopped` 开机自启；数据在 volume `hibt_mysql_data` 里，容器删了也不丢。
 
 ## 策略 4 旋钮（都在 `config.py`）
 
@@ -59,27 +59,32 @@ cd bot
 conda activate eventcontract            # 或用 HIBT_PY 指定其它 python
 ```
 
-1. 起两个常驻容器（第一次会弹浏览器窗口，去里面登录 HiBT 一次）：
+1. 起 Docker 两个容器（MySQL + 采集器，第一次会 build 采集器镜像）：
+```bash
+docker compose up -d
+```
+2. 起浏览器（第一次会弹窗，去里面登录 HiBT 一次，登录态存 `.hibt_profile` 长期保留）：
 ```bash
 ./ctl.sh start
 ```
-2. 看状态 / 跟日志：
+3. 看状态 / 跟日志：
 ```bash
-./ctl.sh status
-./ctl.sh logs collector
+./ctl.sh status                 # 浏览器 + Docker 容器 + prices 行数，一屏看全
+docker compose logs -f data_collector_hibt   # 采集器日志
 ```
-3. 跑 bot（你自己启停；`config.py` 当前是真金 5U 真单，想先验证执行层加 `--dry`）：
+4. 跑 bot（你自己启停；`config.py` 当前是真金 5U 真单，想先验证执行层加 `--dry`）：
 ```bash
 python bot.py
 ```
-4. 回测（读数据库，按连续段切开避免跨断档）：
+5. 回测（读数据库，按连续段切开避免跨断档）：
 ```bash
 python backtest.py              # 当前 config 参数
 python backtest.py --scan       # 扫 阈值×冷却 找最赚组合
 ```
-5. 停容器：
+6. 停：
 ```bash
-./ctl.sh stop
+./ctl.sh stop                   # 停浏览器
+docker compose down             # 停 MySQL + 采集器（数据在 volume 里不丢）
 ```
 
 让 Mac 不休眠跑一整天：
