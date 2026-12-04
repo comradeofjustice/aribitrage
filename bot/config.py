@@ -17,10 +17,10 @@ STALE_S = 3                    # 任一边行情超过这么久没更新，就�
 MODE = "web"                   # "paper" 模拟记账 / "alert" 提醒手动下单 / "web" 网页自动点击
 STAKE = 5                      # ① 每注金额（USDT），平台最低 3。赌注档=5（5U 幽灵原始参数）
 COOLDOWN_S = 60                # ③ 两注之间至少间隔（秒）
-MAX_OPEN = 3                   # 同时最多持仓数（平台上限 3）
+MAX_OPEN = 5                   # 同时最多持仓数
 MAX_TRADES = 0                 # 本次运行最多下多少单；0（或 None）= 不限（无穷大，默认）。想只下一单测试就临时设 1 或加 --max-trades 1
 DAILY_LOSS_LIMIT = 50          # 当日累计亏损达到这个数就停手（USDT）
-ORDER_DELAY_S = 1.3            # 模拟模式假设的下单延迟（秒）
+ORDER_DELAY_S = 2.4            # 纸面单/回测的延迟参数（秒）：开仓价取“信号后这么久时在场的指数”。2026-12-03 用 253 笔真单的平台开仓时间校准（sync_history.py + calibrate.py）：真实是信号后 1.25–2.3s（中位 1.73s）的那个整秒；换算成本参数 2.3–2.4 最准。只对当时那套下单链路成立——链路一改就 `python calibrate.py --since-id N` 重校
 
 # ── 网页自动下单（MODE="web"）────────────────────────
 WEB_URL = "https://www.hibt.com/options/CL-USDT"   # 事件合约页（CL 原油）

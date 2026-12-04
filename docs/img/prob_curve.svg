@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">胜率由什么决定：开仓后的领先 m</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">到期涨跌 = 开仓后 10 秒内的领先 m + 之后 170 秒的随机噪声（σ≈10bp）；胜率 ≈ Φ(m/σ)</text>
+<line x1="52.0" y1="237.2" x2="884.0" y2="237.2" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="241.2" font-size="11" fill="#666666" text-anchor="end" font-weight="400">50%</text>
+<line x1="52.0" y1="194.4" x2="884.0" y2="194.4" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="198.4" font-size="11" fill="#666666" text-anchor="end" font-weight="400">55%</text>
+<line x1="52.0" y1="151.6" x2="884.0" y2="151.6" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="155.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60%</text>
+<line x1="52.0" y1="108.8" x2="884.0" y2="108.8" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="112.8" font-size="11" fill="#666666" text-anchor="end" font-weight="400">65%</text>
+<line x1="52.0" y1="66.0" x2="884.0" y2="66.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="70.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">70%</text>
+<path d="M52.0,271.3L65.9,267.9L79.7,264.5L93.6,261.1L107.5,257.7L121.3,254.3L135.2,250.9L149.1,247.4L162.9,244.0L176.8,240.6L190.7,237.2L204.5,233.8L218.4,230.4L232.3,227.0L246.1,223.5L260.0,220.1L273.9,216.7L287.7,213.3L301.6,209.9L315.5,206.5L329.3,203.1L343.2,199.7L357.1,196.3L370.9,192.9L384.8,189.5L398.7,186.2L412.5,182.8L426.4,179.4L440.3,176.1L454.1,172.7L468.0,169.4L481.9,166.0L495.7,162.7L509.6,159.3L523.5,156.0L537.3,152.7L551.2,149.4L565.1,146.1L578.9,142.8L592.8,139.5L606.7,136.3L620.5,133.0L634.4,129.8L648.3,126.5L662.1,123.3L676.0,120.1L689.9,116.9L703.7,113.7L717.6,110.5L731.5,107.3L745.3,104.2L759.2,101.0L773.1,97.9L786.9,94.8L800.8,91.7L814.7,88.6L828.5,85.5L842.4,82.4L856.3,79.4L870.1,76.3L884.0,73.3" fill="none" stroke="#257de0" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+<line x1="52.0" y1="196.9" x2="884.0" y2="196.9" stroke="#ec4647" stroke-width="1" stroke-dasharray="4 3"/>
+<text x="884.0" y="190.9" font-size="11" fill="#191919" text-anchor="end" font-weight="400">保本 54.7%</text>
+<circle cx="357.1" cy="196.3" r="4.5" fill="#ec4647" stroke="#fff" stroke-width="2"/>
+<text x="367.1" y="214.3" font-size="11" fill="#191919" text-anchor="start" font-weight="400">保本需要 1.18bp；实测开仓后领先 ≈1.2bp</text>
+<circle cx="606.7" cy="136.3" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="614.7" y="128.3" font-size="11" fill="#191919" text-anchor="start" font-weight="400">3bp → 61.8%</text>
+<text x="52.0" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-1bp</text>
+<text x="190.7" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="329.3" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+1bp</text>
+<text x="468.0" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+2bp</text>
+<text x="606.7" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+3bp</text>
+<text x="745.3" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+4bp</text>
+<text x="884.0" y="296.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+5bp</text>
+</svg>

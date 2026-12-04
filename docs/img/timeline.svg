@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 270" width="900" height="270" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">一单的时间线（时间都从哪里来）</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">上排是时刻（间距不按比例），下排是这一刻的数字从哪来</text>
+<line x1="95.0" y1="118.0" x2="815.0" y2="118.0" stroke="#666666" stroke-width="2"/>
+<circle cx="95.0" cy="118.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="95.0" y="102.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">信号 T</text>
+<text x="95.0" y="144.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">bot 本机时钟</text>
+<text x="95.0" y="160.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">paper_orders.ts_signal_ms</text>
+<circle cx="275.0" cy="118.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="275.0" y="102.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">订单落地 ≈T+1.15~1.3 秒</text>
+<text x="275.0" y="144.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">平台接单</text>
+<text x="275.0" y="160.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">之后等到下一个整秒</text>
+<circle cx="455.0" cy="118.0" r="4.5" fill="#ec4647" stroke="#fff" stroke-width="2"/>
+<text x="455.0" y="102.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">T + 1.3 秒</text>
+<text x="455.0" y="144.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">旧纸面开仓价 P1</text>
+<text x="455.0" y="160.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">= 那一刻在场的指数</text>
+<circle cx="635.0" cy="118.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="635.0" y="102.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">开仓整秒 S（中位 T+1.77 秒）</text>
+<text x="635.0" y="144.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">平台 open_ms，开仓价 P2</text>
+<text x="635.0" y="160.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">= 第 S 秒的指数（3 位小数）</text>
+<circle cx="815.0" cy="118.0" r="4.5" fill="#257de0" stroke="#fff" stroke-width="2"/>
+<text x="815.0" y="102.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="600">S + 180 秒</text>
+<text x="815.0" y="144.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">结算价 P4</text>
+<text x="815.0" y="160.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">= 第 S+180 秒的指数</text>
+<text x="16.0" y="205.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">· a = P1 → P2 之间指数顺着下注方向又走了多少。新 bot（12-03 20:35 起）纸面开仓价改取 T+2.4 秒在场的指数，约等于 P2。</text>
+<text x="16.0" y="225.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">· 第 S 秒的指数大约在 S+0.25 秒到达本机，写进 prices 表（本机收到时刻）。</text>
+<text x="16.0" y="245.0" font-size="11" fill="#666666" text-anchor="start" font-weight="400">· 所有“钟点/时段”都按 GMT（本机时钟 UTC+0）；北京时间 = GMT + 8 小时。</text>
+</svg>

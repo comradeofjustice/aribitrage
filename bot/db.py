@@ -64,8 +64,19 @@ SCHEMA = [
         settle    DOUBLE,
         result    VARCHAR(8),
         pnl       DOUBLE,
-        INDEX ix_real_ts (ts_ms)
+        INDEX ix_real_ts (ts_ms),
+        CONSTRAINT fk_real_paper FOREIGN KEY (paper_id) REFERENCES paper_orders(id)
     ) ENGINE=InnoDB""",
+    # 纸面单 ↔ 真实单 并排对照（real_orders.paper_id → paper_orders.id）
+    """CREATE OR REPLACE VIEW v_orders AS
+    SELECT p.id AS paper_id, r.id AS real_id,
+           FROM_UNIXTIME(p.ts_signal_ms/1000) AS signal_time_utc,
+           FROM_UNIXTIME(r.ts_ms/1000) AS real_time_utc,
+           p.direction, p.score, p.cushion_bp, p.sigma_bp, p.stake,
+           p.strike AS paper_strike, p.settle AS paper_settle, p.result AS paper_result, p.pnl AS paper_pnl,
+           r.submitted, r.platform_msg, r.avail_before, r.avail_after,
+           r.strike AS real_strike, r.settle AS real_settle, r.result AS real_result, r.pnl AS real_pnl
+    FROM paper_orders p LEFT JOIN real_orders r ON r.paper_id = p.id""",
 ]
 
 

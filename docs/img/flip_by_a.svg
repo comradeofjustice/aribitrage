@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 330" width="900" height="330" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">按 a 分档：反转率与真实胜率</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">反转率 = 这一档里纸面赢、实际输或平的比例；柱下写真实胜率</text>
+<line x1="52.0" y1="212.9" x2="884.0" y2="212.9" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="216.9" font-size="11" fill="#666666" text-anchor="end" font-weight="400">10%</text>
+<line x1="52.0" y1="155.7" x2="884.0" y2="155.7" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="159.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20%</text>
+<line x1="52.0" y1="98.6" x2="884.0" y2="98.6" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="102.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">30%</text>
+<path d="M97.4,270.0V270.0Q97.4,269.0 98.4,269.0H124.4Q125.4,269.0 125.4,270.0V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="111.4" y="265.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">0 / 62</text>
+<text x="111.4" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">a &lt; −0.25</text>
+<text x="111.4" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 53.2%</text>
+<path d="M216.3,270.0V268.0Q216.3,264.0 220.3,264.0H240.3Q244.3,264.0 244.3,268.0V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="230.3" y="259.0" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">2 / 190</text>
+<text x="230.3" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">−0.25~0.25</text>
+<text x="230.3" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 59.9%</text>
+<path d="M335.1,270.0V250.4Q335.1,246.4 339.1,246.4H359.1Q363.1,246.4 363.1,250.4V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="349.1" y="241.4" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">5 / 121</text>
+<text x="349.1" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0.25~0.75</text>
+<text x="349.1" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 45.0%</text>
+<path d="M454.0,270.0V251.4Q454.0,247.4 458.0,247.4H478.0Q482.0,247.4 482.0,251.4V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="468.0" y="242.4" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">3 / 76</text>
+<text x="468.0" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0.75~1.5</text>
+<text x="468.0" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 54.7%</text>
+<path d="M572.9,270.0V216.9Q572.9,212.9 576.9,212.9H596.9Q600.9,212.9 600.9,216.9V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="586.9" y="207.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">6 / 60</text>
+<text x="586.9" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.5~2.5</text>
+<text x="586.9" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 50.0%</text>
+<path d="M691.7,270.0V105.9Q691.7,101.9 695.7,101.9H715.7Q719.7,101.9 719.7,105.9V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="705.7" y="96.9" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">10 / 34</text>
+<text x="705.7" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.5~4</text>
+<text x="705.7" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 50.0%</text>
+<path d="M810.6,270.0V131.1Q810.6,127.1 814.6,127.1H834.6Q838.6,127.1 838.6,131.1V270.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="824.6" y="122.1" font-size="11" fill="#191919" text-anchor="middle" font-weight="400">5 / 20</text>
+<text x="824.6" y="286.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">a ≥ 4</text>
+<text x="824.6" y="302.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">真实胜率 45.0%</text>
+<line x1="52.0" y1="270.0" x2="884.0" y2="270.0" stroke="#666666" stroke-width="1"/>
+</svg>

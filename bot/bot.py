@@ -75,7 +75,11 @@ async def main(args):
           last_bet_at = time.time()
 
       while True:
-        await asyncio.sleep(0.1)
+        try:                                  # 来新行情立刻醒；没行情也每 0.1 秒醒一次（打监控行、查行情中断）
+            await asyncio.wait_for(market.tick.wait(), 0.1)
+        except asyncio.TimeoutError:
+            pass
+        market.tick.clear()
         sig = market.signal()
         now = time.time()
 
@@ -110,10 +114,14 @@ async def main(args):
 
         score, cushion, vol = sig
         direction = 1 if score > 0 else -1
-        print(f"[下注] {time.strftime('%H:%M:%S')} 买{'涨' if direction > 0 else '跌'} "
-              f"分数 {score:+.2f} ΔBN−ΔHiBT {cushion:+.1f}bp σ3m {vol:.1f}bp")
-        broker.bet(direction, score, cushion, vol)
+        lat = market.latency()
+        broker.bet(direction, score, cushion, vol)   # 先下注再打印，打印不占这一单的时间
         last_bet_at = now
+        net =f"{lat['bn_net']:.0f}" if lat["bn_net"] is not None else "–"
+        idx_age = f"{lat['idx_age']:.0f}" if lat["idx_age"] is not None else "–"
+        print(f"[下注] {time.strftime('%H:%M:%S')} 买{'涨' if direction > 0 else '跌'} "
+              f"分数 {score:+.2f} ΔBN−ΔHiBT {cushion:+.1f}bp σ3m {vol:.1f}bp "
+              f"｜行情延迟：币安→本机 {net}ms，到手后 {lat['bn_age']:.0f}ms 用上，指数这格已出 {idx_age}ms")
     finally:
         if hasattr(broker, "aclose"):
             await broker.aclose()

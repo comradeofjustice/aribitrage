@@ -17,6 +17,7 @@
 import asyncio
 import re
 import subprocess
+import time
 
 import config as C
 import db
@@ -122,24 +123,27 @@ class WebClickBroker(PaperBroker):
                              "浏览器未就绪，跳过", None, None)
             return
         try:
-            await self._fill_amount()                    # 每次重填，防被清空
             if C.WEB_DRY_RUN:
+                await self._fill_amount()
                 visible = await self.page.locator(sel).first.is_visible()
                 print(f"[网页][DRY] 本应点击 {side}，金额 {C.STAKE}U（按钮可见={visible}，未真实下单）")
                 self.db.add_real(db.now_ms(), paper_id, direction, C.STAKE, 0,
                                  f"DRY未真点(按钮可见={visible})", None, None)
                 return
-            avail_before = await self._read_available()   # 下单前可用余额
+            # ── 低延迟路径：信号一到直接点，点之前不填金额、不读余额、不等二次确认框 ──
+            # 金额在 start() 时已填好；所有记录性质的读取都放到点击之后。
+            t0 = time.perf_counter()
             await self.page.locator(sel).first.click(timeout=3000)
-            await self._confirm_if_needed()
-            result = await self._read_result(avail_before)
-            avail_after = await self._read_available()
-            dropped = (avail_before is not None and avail_after is not None
-                       and avail_after < avail_before - 1e-9)
-            submitted = 1 if (dropped or "✅" in result or "成功" in result) else 0
-            self.db.add_real(db.now_ms(), paper_id, direction, C.STAKE, submitted,
-                             result, avail_before, avail_after)
-            print(f"[网页下单] 已点击 {side}，金额 {C.STAKE}U ｜ 结果：{result}")
+            click_ms = (time.perf_counter() - t0) * 1000
+            ts_click = db.now_ms()
+            # ── 点击之后：只做记录，不影响这一单的开仓时刻 ──
+            result = await self._read_result(None)        # 等平台 toast（成功/失败原因）
+            avail_after = await self._read_available()    # 点击后的可用余额（已扣本金）
+            ok = any(k in result for k in ("✅", "成功")) or "success" in result.lower()
+            self.db.add_real(ts_click, paper_id, direction, C.STAKE, 1 if ok else 0,
+                             result, None, avail_after)
+            print(f"[网页下单] 已点击 {side}，金额 {C.STAKE}U（点击耗时 {click_ms:.0f}ms）｜ 结果：{result}")
+            await self._fill_amount()                     # 为下一单重填金额，防被清空（不占本单延迟）
         except Exception as e:
             self.db.add_real(db.now_ms(), paper_id, direction, C.STAKE, -1,
                              f"异常：{e!r}", None, None)

@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 520" width="900" height="520" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">a 的分布：全部配对单 vs 反转单</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">a = 纸面开仓（信号后 1.3 秒）到真实开仓之间，指数顺着下注方向又走的 bp。每根柱宽 0.5bp，两头的柱含更远的单</text>
+<line x1="52.0" y1="208.2" x2="884.0" y2="208.2" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="212.2" font-size="11" fill="#666666" text-anchor="end" font-weight="400">50</text>
+<line x1="52.0" y1="156.4" x2="884.0" y2="156.4" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="160.4" font-size="11" fill="#666666" text-anchor="end" font-weight="400">100</text>
+<line x1="52.0" y1="104.6" x2="884.0" y2="104.6" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="108.6" font-size="11" fill="#666666" text-anchor="end" font-weight="400">150</text>
+<text x="52.0" y="76.0" font-size="11" fill="#191919" text-anchor="start" font-weight="600">全部 563 单</text>
+<path d="M54.0,260.0V260.0Q54.0,259.0 55.0,259.0H90.6Q91.6,259.0 91.6,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M95.6,260.0V260.0Q95.6,256.9 98.7,256.9H130.1Q133.2,256.9 133.2,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M137.2,260.0V260.0Q137.2,256.9 140.3,256.9H171.7Q174.8,256.9 174.8,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M178.8,260.0V259.9Q178.8,255.9 182.8,255.9H212.4Q216.4,255.9 216.4,259.9V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M220.4,260.0V235.0Q220.4,231.0 224.4,231.0H254.0Q258.0,231.0 258.0,235.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="239.2" y="227.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">28</text>
+<path d="M262.0,260.0V144.9Q262.0,140.9 266.0,140.9H295.6Q299.6,140.9 299.6,144.9V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="280.8" y="136.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">115</text>
+<path d="M303.6,260.0V100.4Q303.6,96.4 307.6,96.4H337.2Q341.2,96.4 341.2,100.4V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="322.4" y="92.4" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">158</text>
+<path d="M345.2,260.0V166.6Q345.2,162.6 349.2,162.6H378.8Q382.8,162.6 382.8,166.6V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="364.0" y="158.6" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">94</text>
+<path d="M386.8,260.0V219.5Q386.8,215.5 390.8,215.5H420.4Q424.4,215.5 424.4,219.5V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="405.6" y="211.5" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">43</text>
+<path d="M428.4,260.0V226.7Q428.4,222.7 432.4,222.7H462.0Q466.0,222.7 466.0,226.7V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="447.2" y="218.7" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">36</text>
+<path d="M470.0,260.0V239.1Q470.0,235.1 474.0,235.1H503.6Q507.6,235.1 507.6,239.1V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="488.8" y="231.1" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">24</text>
+<path d="M511.6,260.0V252.6Q511.6,248.6 515.6,248.6H545.2Q549.2,248.6 549.2,252.6V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M553.2,260.0V254.7Q553.2,250.7 557.2,250.7H586.8Q590.8,250.7 590.8,254.7V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M594.8,260.0V249.5Q594.8,245.5 598.8,245.5H628.4Q632.4,245.5 632.4,249.5V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M636.4,260.0V255.7Q636.4,251.7 640.4,251.7H670.0Q674.0,251.7 674.0,255.7V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M678.0,260.0V260.0Q678.0,256.9 681.1,256.9H712.5Q715.6,256.9 715.6,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M719.6,260.0V260.0Q719.6,256.9 722.7,256.9H754.1Q757.2,256.9 757.2,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M761.2,260.0V260.0Q761.2,257.9 763.3,257.9H796.7Q798.8,257.9 798.8,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M802.8,260.0V260.0Q802.8,259.0 803.8,259.0H839.4Q840.4,259.0 840.4,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<path d="M844.4,260.0V260.0Q844.4,256.9 847.5,256.9H878.9Q882.0,256.9 882.0,260.0V260.0Z" fill="#257de0" fill-opacity="1.0"/>
+<line x1="52.0" y1="260.0" x2="884.0" y2="260.0" stroke="#666666" stroke-width="1"/>
+<line x1="301.6" y1="82.0" x2="301.6" y2="260.0" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="52.0" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-3</text>
+<text x="135.2" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-2</text>
+<text x="218.4" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-1</text>
+<text x="301.6" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="384.8" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+1</text>
+<text x="468.0" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+2</text>
+<text x="551.2" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+3</text>
+<text x="634.4" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+4</text>
+<text x="717.6" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+5</text>
+<text x="800.8" y="275.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+6</text>
+<line x1="52.0" y1="428.3" x2="884.0" y2="428.3" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="432.3" font-size="11" fill="#666666" text-anchor="end" font-weight="400">2</text>
+<line x1="52.0" y1="386.7" x2="884.0" y2="386.7" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="390.7" font-size="11" fill="#666666" text-anchor="end" font-weight="400">4</text>
+<line x1="52.0" y1="345.0" x2="884.0" y2="345.0" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="349.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">6</text>
+<text x="52.0" y="320.0" font-size="11" fill="#191919" text-anchor="start" font-weight="600">反转单 31 单（纸面赢、实际输或平）</text>
+<path d="M262.0,470.0V453.2Q262.0,449.2 266.0,449.2H295.6Q299.6,449.2 299.6,453.2V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="280.8" y="445.2" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<path d="M303.6,470.0V432.3Q303.6,428.3 307.6,428.3H337.2Q341.2,428.3 341.2,432.3V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="322.4" y="424.3" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<path d="M345.2,470.0V369.8Q345.2,365.8 349.2,365.8H378.8Q382.8,365.8 382.8,369.8V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="364.0" y="361.8" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<path d="M386.8,470.0V432.3Q386.8,428.3 390.8,428.3H420.4Q424.4,428.3 424.4,432.3V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="405.6" y="424.3" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<path d="M428.4,470.0V369.8Q428.4,365.8 432.4,365.8H462.0Q466.0,365.8 466.0,369.8V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="447.2" y="361.8" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<path d="M470.0,470.0V453.2Q470.0,449.2 474.0,449.2H503.6Q507.6,449.2 507.6,453.2V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="488.8" y="445.2" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<path d="M511.6,470.0V411.5Q511.6,407.5 515.6,407.5H545.2Q549.2,407.5 549.2,411.5V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="530.4" y="403.5" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">3</text>
+<path d="M553.2,470.0V453.2Q553.2,449.2 557.2,449.2H586.8Q590.8,449.2 590.8,453.2V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="572.0" y="445.2" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<path d="M594.8,470.0V349.0Q594.8,345.0 598.8,345.0H628.4Q632.4,345.0 632.4,349.0V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="613.6" y="341.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">6</text>
+<path d="M636.4,470.0V432.3Q636.4,428.3 640.4,428.3H670.0Q674.0,428.3 674.0,432.3V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="655.2" y="424.3" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<path d="M678.0,470.0V432.3Q678.0,428.3 682.0,428.3H711.6Q715.6,428.3 715.6,432.3V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="696.8" y="424.3" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2</text>
+<path d="M844.4,470.0V453.2Q844.4,449.2 848.4,449.2H878.0Q882.0,449.2 882.0,453.2V470.0Z" fill="#ec4647" fill-opacity="1.0"/>
+<text x="863.2" y="445.2" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1</text>
+<line x1="52.0" y1="470.0" x2="884.0" y2="470.0" stroke="#666666" stroke-width="1"/>
+<line x1="301.6" y1="326.0" x2="301.6" y2="470.0" stroke="#666666" stroke-width="1" stroke-dasharray="3 3"/>
+<text x="52.0" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-3</text>
+<text x="135.2" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-2</text>
+<text x="218.4" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">-1</text>
+<text x="301.6" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">0</text>
+<text x="384.8" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+1</text>
+<text x="468.0" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+2</text>
+<text x="551.2" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+3</text>
+<text x="634.4" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+4</text>
+<text x="717.6" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+5</text>
+<text x="800.8" y="485.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">+6</text>
+<text x="884.0" y="505.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">a（bp）→ 越往右，真实开仓价被追掉得越多</text>
+</svg>

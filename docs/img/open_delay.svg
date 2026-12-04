@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 300" width="900" height="300" font-family="-apple-system,'PingFang SC','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<rect width="100%" height="100%" fill="#ffffff"/>
+<text x="16.0" y="26.0" font-size="16" fill="#191919" text-anchor="start" font-weight="600">时间来源：信号 → 平台开仓</text>
+<text x="16.0" y="46.0" font-size="12" fill="#666666" text-anchor="start" font-weight="400">563 笔真实单。平台把开仓记在订单落地后的下一个整秒，所以延迟分布是“落地 1.15–1.3 秒 + 等整秒 0–1 秒”</text>
+<line x1="52.0" y1="214.5" x2="884.0" y2="214.5" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="218.5" font-size="11" fill="#666666" text-anchor="end" font-weight="400">20</text>
+<line x1="52.0" y1="178.9" x2="884.0" y2="178.9" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="182.9" font-size="11" fill="#666666" text-anchor="end" font-weight="400">40</text>
+<line x1="52.0" y1="143.4" x2="884.0" y2="143.4" stroke="#e8e8e8" stroke-width="1"/>
+<text x="46.0" y="147.4" font-size="11" fill="#666666" text-anchor="end" font-weight="400">60</text>
+<text x="52.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.0s</text>
+<path d="M107.0,250.0V216.7Q107.0,212.7 111.0,212.7H149.0Q153.0,212.7 153.0,216.7V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="130.0" y="208.7" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">21</text>
+<text x="104.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.1s</text>
+<path d="M159.0,250.0V195.4Q159.0,191.4 163.0,191.4H201.0Q205.0,191.4 205.0,195.4V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="182.0" y="187.4" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">33</text>
+<text x="156.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.2s</text>
+<path d="M211.0,250.0V168.7Q211.0,164.7 215.0,164.7H253.0Q257.0,164.7 257.0,168.7V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="234.0" y="160.7" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">48</text>
+<text x="208.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.3s</text>
+<path d="M263.0,250.0V179.4Q263.0,175.4 267.0,175.4H305.0Q309.0,175.4 309.0,179.4V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="286.0" y="171.4" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">42</text>
+<text x="260.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.4s</text>
+<path d="M315.0,250.0V182.9Q315.0,178.9 319.0,178.9H357.0Q361.0,178.9 361.0,182.9V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="338.0" y="174.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">40</text>
+<text x="312.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.5s</text>
+<path d="M367.0,250.0V158.1Q367.0,154.1 371.0,154.1H409.0Q413.0,154.1 413.0,158.1V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="390.0" y="150.1" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">54</text>
+<text x="364.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.6s</text>
+<path d="M419.0,250.0V122.5Q419.0,118.5 423.0,118.5H461.0Q465.0,118.5 465.0,122.5V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="442.0" y="114.5" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">74</text>
+<text x="416.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.7s</text>
+<path d="M471.0,250.0V88.8Q471.0,84.8 475.0,84.8H513.0Q517.0,84.8 517.0,88.8V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="494.0" y="80.8" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">93</text>
+<text x="468.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.8s</text>
+<path d="M523.0,250.0V168.7Q523.0,164.7 527.0,164.7H565.0Q569.0,164.7 569.0,168.7V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="546.0" y="160.7" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">48</text>
+<text x="520.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">1.9s</text>
+<path d="M575.0,250.0V165.2Q575.0,161.2 579.0,161.2H617.0Q621.0,161.2 621.0,165.2V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="598.0" y="157.2" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<text x="572.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.0s</text>
+<path d="M627.0,250.0V198.9Q627.0,194.9 631.0,194.9H669.0Q673.0,194.9 673.0,198.9V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="650.0" y="190.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">31</text>
+<text x="624.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.1s</text>
+<path d="M679.0,250.0V223.8Q679.0,219.8 683.0,219.8H721.0Q725.0,219.8 725.0,223.8V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="702.0" y="215.8" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">17</text>
+<text x="676.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.2s</text>
+<path d="M731.0,250.0V246.9Q731.0,242.9 735.0,242.9H773.0Q777.0,242.9 777.0,246.9V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="754.0" y="238.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="728.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.3s</text>
+<path d="M783.0,250.0V246.9Q783.0,242.9 787.0,242.9H825.0Q829.0,242.9 829.0,246.9V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="806.0" y="238.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="780.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.4s</text>
+<path d="M835.0,250.0V246.9Q835.0,242.9 839.0,242.9H877.0Q881.0,242.9 881.0,246.9V250.0Z" fill="#257de0" fill-opacity="1.0"/>
+<text x="858.0" y="238.9" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">4</text>
+<text x="832.0" y="266.0" font-size="11" fill="#666666" text-anchor="middle" font-weight="400">2.5s</text>
+<line x1="52.0" y1="250.0" x2="884.0" y2="250.0" stroke="#666666" stroke-width="1"/>
+<text x="884.0" y="284.0" font-size="11" fill="#666666" text-anchor="end" font-weight="400">中位 1.77s；最后一根含 ≥2.5s 的少数单</text>
+</svg>
